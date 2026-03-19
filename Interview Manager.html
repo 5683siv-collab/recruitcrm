@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Manager - Recruitment CRM</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.0/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #1a365d 0%, #0d2446 100%);
+            min-height: 100vh;
+            padding: 24px 0;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            padding: 0 24px 32px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 24px;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: #63b3ed;
+            font-size: 24px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 12px;
+        }
+
+        .nav-item {
+            margin-bottom: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .nav-link.active {
+            background: rgba(99, 179, 237, 0.2);
+            color: #63b3ed;
+            border-left: 3px solid #63b3ed;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            padding: 32px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            background: #fff;
+            padding: 24px 32px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .page-title h1 {
+            color: #1a365d;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .page-title p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn {
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn-primary {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: #fff;
+        }
+
+        .action-btn-secondary {
+            background: #fff;
+            color: #1a365d;
+            border: 2px solid #e2e8f0;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+        }
+
+        .stat-icon.total {
+            background: linear-gradient(135deg, #63b3ed 0%, #4299e1 100%);
+        }
+
+        .stat-icon.selected {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .stat-icon.reject {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+
+        .stat-icon.noshow {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
+
+        .stat-icon.onboard {
+            background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);
+        }
+
+        .stat-info h3 {
+            color: #1a365d;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .stat-info p {
+            color: #718096;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .filters-section {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .filters-header h3 {
+            color: #1a365d;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filters-header h3 i {
+            color: #63b3ed;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-group label {
+            color: #4a5568;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 10px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #1a365d;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            border-color: #63b3ed;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: flex-end;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .filter-btn-apply {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: #fff;
+        }
+
+        .filter-btn-reset {
+            background: #f7fafc;
+            color: #4a5568;
+            border: 2px solid #e2e8f0;
+        }
+
+        .filter-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .table-container {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-title {
+            color: #1a365d;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .table-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+            background: #fff;
+            color: #4a5568;
+        }
+
+        .table-btn:hover {
+            border-color: #63b3ed;
+            color: #1a365d;
+        }
+
+        .interview-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .interview-table th {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            color: #1a365d;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .interview-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .interview-table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .interview-table tbody tr:hover {
+            background: rgba(99, 179, 237, 0.05);
+        }
+
+        .feedback-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            display: inline-block;
+        }
+
+        .feedback-onboard {
+            background: rgba(159, 122, 234, 0.15);
+            color: #805ad5;
+        }
+
+        .feedback-select {
+            background: rgba(72, 187, 120, 0.15);
+            color: #38a169;
+        }
+
+        .feedback-reject {
+            background: rgba(245, 101, 101, 0.15);
+            color: #e53e3e;
+        }
+
+        .feedback-noshow {
+            background: rgba(237, 137, 54, 0.15);
+            color: #dd6b20;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 13px;
+        }
+
+        .action-icon-view {
+            background: rgba(99, 179, 237, 0.15);
+            color: #63b3ed;
+        }
+
+        .action-icon-edit {
+            background: rgba(237, 137, 54, 0.15);
+            color: #ed8936;
+        }
+
+        .action-icon-delete {
+            background: rgba(245, 101, 101, 0.15);
+            color: #f56565;
+        }
+
+        .action-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .pagination-info {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .pagination-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .page-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+            background: #fff;
+            color: #4a5568;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .page-btn:hover,
+        .page-btn.active {
+            background: #1a365d;
+            color: #fff;
+            border-color: #1a365d;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .modal-header h3 {
+            color: #1a365d;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f7fafc;
+            color: #4a5568;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #e2e8f0;
+            color: #1a365d;
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .modal-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .modal-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .modal-field label {
+            color: #718096;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-field .value {
+            color: #1a365d;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 10px 14px;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .modal-btn {
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: #fff;
+        }
+
+        .modal-btn-secondary {
+            background: #fff;
+            color: #1a365d;
+            border: 2px solid #e2e8f0;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #1a365d;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #63b3ed;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+        }
+
+        @media (max-width: 1400px) {
+            .interview-table {
+                font-size: 12px;
+            }
+
+            .interview-table th,
+            .interview-table td {
+                padding: 10px 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+                padding: 24px 8px;
+            }
+
+            .logo h1 span,
+            .nav-link span {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 80px;
+                padding: 20px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .header-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>
+                <i class="fas fa-users-cog"></i>
+                <span>RecruitCRM</span>
+            </h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Candidates</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Jobs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Interviews</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="page-header">
+            <div class="page-title">
+                <h1>Interview Manager</h1>
+                <p>Track and manage all candidate interviews across clients</p>
+            </div>
+            <div class="header-actions">
+                <button class="action-btn action-btn-secondary" onclick="exportData()">
+                    <i class="fas fa-download"></i>
+                    Export
+                </button>
+                <button class="action-btn action-btn-primary" onclick="scheduleInterview()">
+                    <i class="fas fa-plus-circle"></i>
+                    Schedule Interview
+                </button>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon total">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="total-count">0</h3>
+                    <p>Total Interviews</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon onboard">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="onboard-count">0</h3>
+                    <p>Onboarded</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon selected">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="select-count">0</h3>
+                    <p>Selected</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon reject">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="reject-count">0</h3>
+                    <p>Rejected</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon noshow">
+                    <i class="fas fa-user-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="noshow-count">0</h3>
+                    <p>No Show</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="filters-section">
+            <div class="filters-header">
+                <h3><i class="fas fa-filter"></i> Filter Interviews</h3>
+            </div>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label>Feedback Status</label>
+                    <select id="filter-feedback">
+                        <option value="">All Status</option>
+                        <option value="Onboarded">Onboarded</option>
+                        <option value="Client Round Select">Client Round Select</option>
+                        <option value="L1 select">L1 Select</option>
+                        <option value="L1 Reject">L1 Reject</option>
+                        <option value="No Show">No Show</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Client Name</label>
+                    <select id="filter-client">
+                        <option value="">All Clients</option>
+                        <option value="Value Momentum">Value Momentum</option>
+                        <option value="Tata Elxsi">Tata Elxsi</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Recruiter Name</label>
+                    <select id="filter-recruiter">
+                        <option value="">All Recruiters</option>
+                        <option value="Pallavi D">Pallavi D</option>
+                        <option value="Deepthi S J">Deepthi S J</option>
+                        <option value="Alex">Alex</option>
+                        <option value="Tejashwini">Tejashwini</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Month</label>
+                    <select id="filter-month">
+                        <option value="">All Months</option>
+                        <option value="Jan">January</option>
+                        <option value="Feb">February</option>
+                        <option value="Mar">March</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Skill</label>
+                    <select id="filter-skill">
+                        <option value="">All Skills</option>
+                        <option value=".Net FSD">.Net FSD</option>
+                        <option value="Content creator">Content Creator</option>
+                        <option value="Azure data eng">Azure Data Eng</option>
+                        <option value="Data engineer">Data Engineer</option>
+                        <option value="Java developer">Java Developer</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Search</label>
+                    <input type="text" id="search-input" placeholder="Candidate name or email...">
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button class="filter-btn filter-btn-reset" onclick="resetFilters()">
+                    <i class="fas fa-undo"></i> Reset Filters
+                </button>
+                <button class="filter-btn filter-btn-apply" onclick="applyFilters()">
+                    <i class="fas fa-search"></i> Apply Filters
+                </button>
+            </div>
+        </section>
+
+        <section class="table-container">
+            <div class="table-header">
+                <h3 class="table-title">Interview Schedule</h3>
+                <div class="table-actions">
+                    <button class="table-btn" onclick="toggleView('list')">
+                        <i class="fas fa-list"></i> List
+                    </button>
+                    <button class="table-btn" onclick="toggleView('grid')">
+                        <i class="fas fa-th-large"></i> Grid
+                    </button>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="quick-search" placeholder="Quick search by candidate name, email, or phone..." onkeyup="quickSearch()">
+            </div>
+
+            <table class="interview-table" id="interviewTable">
+                <thead>
+                    <tr>
+                        <th>Sl No</th>
+                        <th>Feedback</th>
+                        <th>Date</th>
+                        <th>Client</th>
+                        <th>Recruiter</th>
+                        <th>Skill</th>
+                        <th>Candidate</th>
+                        <th>Contact</th>
+                        <th>Email</th>
+                        <th>Experience</th>
+                        <th>Location</th>
+                        <th>Time</th>
+                        <th>Month</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                <div class="pagination-info">
+                    Showing <span id="showing-start">1</span> to <span id="showing-end">10</span> of <span id="total-entries">10</span> entries
+                </div>
+                <div class="pagination-controls">
+                    <button class="page-btn" onclick="changePage(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn" onclick="changePage(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- View Details Modal -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Interview Details</h3>
+                <button class="modal-close" onclick="closeModal('viewModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal('viewModal')">Close</button>
+                <button class="modal-btn modal-btn-primary" onclick="editInterview()">
+                    <i class="fas fa-edit"></i> Edit Interview
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Interview Data
+        const interviewData = [
+            { slNo: 1, feedback: 'Onboarded', date: '2-Jan-26', client: 'Value Momentum', recruiter: 'Pallavi D', skill: '.Net FSD', candidate: 'Bhargavi Gunda', contact: '8328629956', email: 'bhargavigunda971@gmail.com', exp: '2.10 Yrs', location: 'HYD', time: '2:00PM', month: 'Jan' },
+            { slNo: 2, feedback: 'Client Round Select', date: '6-Jan-26', client: 'Tata Elxsi', recruiter: 'Deepthi S J', skill: 'Content creator', candidate: 'Supriya Shinde', contact: '9739576676', email: 'supriyashinde.1089@gmail.com', exp: '7y 6m', location: 'Pune', time: '@2PM', month: 'Jan' },
+            { slNo: 3, feedback: 'L1 select', date: '6-Jan-26', client: 'Tata Elxsi', recruiter: 'Deepthi S J', skill: 'Content creator', candidate: 'Preeti Udasi', contact: '7987741068', email: 'preetiudasi1020@gmail.com', exp: '7y', location: 'Pune', time: '@4:30PM', month: 'Jan' },
+            { slNo: 4, feedback: 'L1 Reject', date: '6-Jan-26', client: 'Value Momentum', recruiter: 'Alex', skill: 'Content Creator', candidate: 'Jay Singha Thakur', contact: '9875518068', email: 'jsinghathakur@gmail.com', exp: '5y', location: 'Gurugram', time: '3PM', month: 'Jan' },
+            { slNo: 5, feedback: 'L1 select', date: '6-Jan-26', client: 'Value Momentum', recruiter: 'Pallavi D', skill: 'Azure data eng', candidate: 'PANDURAJA REDDY D', contact: '7675975024', email: 'paandurajaa33@gmail.com', exp: '4+ Yrs', location: 'HYD', time: '4PM', month: 'Jan' },
+            { slNo: 6, feedback: 'L1 Reject', date: '7-Jan-26', client: 'Value Momentum', recruiter: 'Deepthi S J', skill: 'Data engineer', candidate: 'JAYA SURYA GADEPALLI', contact: '9493447963', email: 'js.gadepalli@gmail.com', exp: '4y', location: 'Data engineer', time: '@2PM', month: 'Jan' },
+            { slNo: 7, feedback: 'No Show', date: '7-Jan-26', client: 'Value Momentum', recruiter: 'Deepthi S J', skill: 'Java developer', candidate: 'Yudhister Vijay Pulaparthi', contact: '9100671589', email: 'yudhistervijay@gmail.com', exp: '3y', location: 'Hyderabad', time: '5:15Pm', month: 'Jan' },
+            { slNo: 8, feedback: 'L1 Reject', date: '7-Jan-26', client: 'Value Momentum', recruiter: 'Deepthi S J', skill: 'Java Developer', candidate: 'Divya Kausal', contact: '9182013665', email: 'divyakausal1508@gmail.com', exp: '3y', location: 'Hyderabad', time: '@4:30Pm', month: 'Jan' },
+            { slNo: 9, feedback: 'L1 Reject', date: '7-Jan-26', client: 'Value Momentum', recruiter: 'Alex', skill: 'Content Creator', candidate: 'B R Poojitha', contact: '8095775616', email: 'pujithabramesh@gmail.com', exp: '5y 8m', location: 'Bangalore', time: '3PM', month: 'Jan' },
+            { slNo: 10, feedback: 'No Show', date: '7-Jan-26', client: 'Value Momentum', recruiter: 'Tejashwini', skill: 'Data Engineer(SSE)', candidate: 'Mounika', contact: '9491595203', email: 'mounika.ade73@gmail.com', exp: '5.4 Years', location: 'Hyderabad', time: '2:00 PM', month: 'Jan' }
+        ];
+
+        let filteredData = [...interviewData];
+        let currentPage = 1;
+        const rowsPerPage = 10;
+        let selectedInterview = null;
+
+        // Get Feedback Badge Class
+        function getFeedbackClass(feedback) {
+            if (feedback.toLowerCase().includes('onboard')) return 'feedback-onboard';
+            if (feedback.toLowerCase().includes('select')) return 'feedback-select';
+            if (feedback.toLowerCase().includes('reject')) return 'feedback-reject';
+            if (feedback.toLowerCase().includes('no show')) return 'feedback-noshow';
+            return 'feedback-select';
+        }
+
+        // Render Table
+        function renderTable(data = filteredData) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            const start = (currentPage - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+            const pageData = data.slice(start, end);
+
+            pageData.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${row.slNo}</strong></td>
+                    <td><span class="feedback-badge ${getFeedbackClass(row.feedback)}">${row.feedback}</span></td>
+                    <td>${row.date}</td>
+                    <td>${row.client}</td>
+                    <td>${row.recruiter}</td>
+                    <td>${row.skill}</td>
+                    <td><strong>${row.candidate}</strong></td>
+                    <td>${row.contact}</td>
+                    <td>${row.email}</td>
+                    <td>${row.exp}</td>
+                    <td>${row.location}</td>
+                    <td>${row.time}</td>
+                    <td>${row.month}</td>
+                    <td>
+                        <div class="action-icons">
+                            <button class="action-icon action-icon-view" onclick="viewDetails(${row.slNo})" title="View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="action-icon action-icon-edit" onclick="editInterviewRow(${row.slNo})" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-icon action-icon-delete" onclick="deleteInterview(${row.slNo})" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updatePagination(data.length);
+        }
+
+        // Update Pagination
+        function updatePagination(total) {
+            document.getElementById('showing-start').textContent = (currentPage - 1) * rowsPerPage + 1;
+            document.getElementById('showing-end').textContent = Math.min(currentPage * rowsPerPage, total);
+            document.getElementById('total-entries').textContent = total;
+        }
+
+        // Update Statistics
+        function updateStats() {
+            const total = interviewData.length;
+            const onboard = interviewData.filter(d => d.feedback.toLowerCase().includes('onboard')).length;
+            const select = interviewData.filter(d => d.feedback.toLowerCase().includes('select')).length;
+            const reject = interviewData.filter(d => d.feedback.toLowerCase().includes('reject')).length;
+            const noshow = interviewData.filter(d => d.feedback.toLowerCase().includes('no show')).length;
+
+            animateValue('total-count', 0, total, 1000);
+            animateValue('onboard-count', 0, onboard, 1000);
+            animateValue('select-count', 0, select, 1000);
+            animateValue('reject-count', 0, reject, 1000);
+            animateValue('noshow-count', 0, noshow, 1000);
+        }
+
+        // Animate Value
+        function animateValue(elementId, start, end, duration) {
+            const element = document.getElementById(elementId);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // View Details
+        function viewDetails(slNo) {
+            const data = interviewData.find(d => d.slNo === slNo);
+            if (!data) return;
+
+            selectedInterview = data;
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="modal-field">
+                    <label>Serial Number</label>
+                    <div class="value">${data.slNo}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Feedback Status</label>
+                    <div class="value"><span class="feedback-badge ${getFeedbackClass(data.feedback)}">${data.feedback}</span></div>
+                </div>
+                <div class="modal-field">
+                    <label>Interview Date</label>
+                    <div class="value">${data.date}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Time Slot</label>
+                    <div class="value">${data.time}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Client Name</label>
+                    <div class="value">${data.client}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Recruiter Name</label>
+                    <div class="value">${data.recruiter}</div>
+                </div>
+                <div class="modal-field full-width">
+                    <label>Candidate Name</label>
+                    <div class="value">${data.candidate}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Contact Number</label>
+                    <div class="value">${data.contact}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Email ID</label>
+                    <div class="value">${data.email}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Skill</label>
+                    <div class="value">${data.skill}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Total Experience</label>
+                    <div class="value">${data.exp}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Current Location</label>
+                    <div class="value">${data.location}</div>
+                </div>
+                <div class="modal-field">
+                    <label>Month</label>
+                    <div class="value">${data.month}</div>
+                </div>
+            `;
+            document.getElementById('viewModal').classList.add('active');
+        }
+
+        // Close Modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Edit Interview
+        function editInterview() {
+            if (selectedInterview) {
+                alert(`Editing interview for ${selectedInterview.candidate}...\n\nThis would open the edit form.`);
+                closeModal('viewModal');
+            }
+        }
+
+        // Edit Interview Row
+        function editInterviewRow(slNo) {
+            const data = interviewData.find(d => d.slNo === slNo);
+            if (data) {
+                selectedInterview = data;
+                alert(`Editing interview #${slNo} for ${data.candidate}...\n\nThis would open the edit form.`);
+            }
+        }
+
+        // Delete Interview
+        function deleteInterview(slNo) {
+            if (confirm(`Are you sure you want to delete interview #${slNo}?`)) {
+                const index = interviewData.findIndex(d => d.slNo === slNo);
+                if (index > -1) {
+                    interviewData.splice(index, 1);
+                    filteredData = [...interviewData];
+                    renderTable();
+                    updateStats();
+                    alert('Interview deleted successfully!');
+                }
+            }
+        }
+
+        // Apply Filters
+        function applyFilters() {
+            const feedback = document.getElementById('filter-feedback').value;
+            const client = document.getElementById('filter-client').value;
+            const recruiter = document.getElementById('filter-recruiter').value;
+            const month = document.getElementById('filter-month').value;
+            const skill = document.getElementById('filter-skill').value;
+
+            filteredData = interviewData.filter(d => {
+                return (!feedback || d.feedback.includes(feedback)) &&
+                       (!client || d.client === client) &&
+                       (!recruiter || d.recruiter === recruiter) &&
+                       (!month || d.month === month) &&
+                       (!skill || d.skill.toLowerCase().includes(skill.toLowerCase()));
+            });
+
+            currentPage = 1;
+            renderTable(filteredData);
+        }
+
+        // Reset Filters
+        function resetFilters() {
+            document.getElementById('filter-feedback').value = '';
+            document.getElementById('filter-client').value = '';
+            document.getElementById('filter-recruiter').value = '';
+            document.getElementById('filter-month').value = '';
+            document.getElementById('filter-skill').value = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('quick-search').value = '';
+            filteredData = [...interviewData];
+            currentPage = 1;
+            renderTable();
+        }
+
+        // Quick Search
+        function quickSearch() {
+            const query = document.getElementById('quick-search').value.toLowerCase();
+            filteredData = interviewData.filter(d => 
+                d.candidate.toLowerCase().includes(query) ||
+                d.email.toLowerCase().includes(query) ||
+                d.contact.includes(query)
+            );
+            currentPage = 1;
+            renderTable(filteredData);
+        }
+
+        // Change Page
+        function changePage(direction) {
+            const maxPage = Math.ceil(filteredData.length / rowsPerPage);
+            currentPage += direction;
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > maxPage) currentPage = maxPage;
+            renderTable(filteredData);
+        }
+
+        // Toggle View
+        function toggleView(view) {
+            alert(`Switching to ${view} view...\n\nThis would change the display format.`);
+        }
+
+        // Export Data
+        function exportData() {
+            alert('Exporting interview data to CSV...\n\nYour download will start shortly.');
+        }
+
+        // Schedule Interview
+        function scheduleInterview() {
+            alert('Opening Schedule Interview Form...\n\nThis would open a modal to create new interview.');
+        }
+
+        // Close modal on overlay click
+        document.getElementById('viewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal('viewModal');
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment CRM - Team Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.0/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            padding: 32px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #63b3ed;
+            font-size: 28px;
+        }
+
+        .header-title h1 {
+            color: #fff;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header-title p {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            width: 200px;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .search-box i {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.15);
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #63b3ed 0%, #4299e1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-name {
+            color: #fff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .main-content {
+            padding: 40px 48px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .page-title h2 {
+            color: #1a365d;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 12px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #e2e8f0;
+            background: #fff;
+            border-radius: 10px;
+            color: #4a5568;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #1a365d;
+            color: #fff;
+            border-color: #1a365d;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 28px;
+        }
+
+        .team-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+        }
+
+        .team-card.team-1:hover {
+            border-color: #63b3ed;
+        }
+
+        .team-card.team-2:hover {
+            border-color: #48bb78;
+        }
+
+        .team-card.team-3:hover {
+            border-color: #ed8936;
+        }
+
+        .team-card.team-4:hover {
+            border-color: #9f7aea;
+        }
+
+        .team-header {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .team-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+        }
+
+        .team-1 .team-icon {
+            background: linear-gradient(135deg, #63b3ed 0%, #4299e1 100%);
+        }
+
+        .team-2 .team-icon {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .team-3 .team-icon {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
+
+        .team-4 .team-icon {
+            background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);
+        }
+
+        .team-info h3 {
+            color: #1a365d;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .team-manager {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .team-manager i {
+            color: #63b3ed;
+        }
+
+        .team-status {
+            margin-left: auto;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: rgba(72, 187, 120, 0.15);
+            color: #38a169;
+        }
+
+        .status-busy {
+            background: rgba(237, 137, 54, 0.15);
+            color: #dd6b20;
+        }
+
+        .metrics-section {
+            padding: 24px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .metric-item {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-card.team-1 .metric-item:hover {
+            background: rgba(99, 179, 237, 0.1);
+        }
+
+        .team-card.team-2 .metric-item:hover {
+            background: rgba(72, 187, 120, 0.1);
+        }
+
+        .team-card.team-3 .metric-item:hover {
+            background: rgba(237, 137, 54, 0.1);
+        }
+
+        .team-card.team-4 .metric-item:hover {
+            background: rgba(159, 122, 234, 0.1);
+        }
+
+        .metric-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 18px;
+        }
+
+        .team-1 .metric-icon {
+            background: rgba(99, 179, 237, 0.15);
+            color: #63b3ed;
+        }
+
+        .team-2 .metric-icon {
+            background: rgba(72, 187, 120, 0.15);
+            color: #48bb78;
+        }
+
+        .team-3 .metric-icon {
+            background: rgba(237, 137, 54, 0.15);
+            color: #ed8936;
+        }
+
+        .team-4 .metric-icon {
+            background: rgba(159, 122, 234, 0.15);
+            color: #9f7aea;
+        }
+
+        .metric-value {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            color: #718096;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .team-footer {
+            padding: 20px 24px;
+            background: #f7fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .team-members {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a5568;
+            font-size: 13px;
+        }
+
+        .member-avatars {
+            display: flex;
+            margin-left: 8px;
+        }
+
+        .member-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            margin-left: -8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.4);
+        }
+
+        .summary-bar {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 0 20px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .summary-item:last-child {
+            border-right: none;
+        }
+
+        .summary-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 4px;
+        }
+
+        .summary-label {
+            color: #718096;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .team-1 .progress-fill {
+            background: linear-gradient(90deg, #63b3ed 0%, #4299e1 100%);
+        }
+
+        .team-2 .progress-fill {
+            background: linear-gradient(90deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .team-3 .progress-fill {
+            background: linear-gradient(90deg, #ed8936 0%, #dd6b20 100%);
+        }
+
+        .team-4 .progress-fill {
+            background: linear-gradient(90deg, #9f7aea 0%, #805ad5 100%);
+        }
+
+        .performance-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .performance-up {
+            color: #38a169;
+        }
+
+        .performance-down {
+            color: #e53e3e;
+        }
+
+        @media (max-width: 1200px) {
+            .teams-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 24px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .main-content {
+                padding: 24px;
+            }
+
+            .teams-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-bar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .summary-item {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                padding-bottom: 20px;
+            }
+
+            .summary-item:last-child {
+                border-bottom: none;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .modal-header h3 {
+            color: #1a365d;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #f7fafc;
+            color: #4a5568;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #e2e8f0;
+            color: #1a365d;
+        }
+
+        .modal-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .modal-metric {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .modal-metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 4px;
+        }
+
+        .modal-metric-label {
+            color: #718096;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            color: #fff;
+        }
+
+        .modal-btn-secondary {
+            background: #fff;
+            color: #1a365d;
+            border: 2px solid #1a365d;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="logo-icon">
+                <i class="fas fa-users-cog"></i>
+            </div>
+            <div class="header-title">
+                <h1>RecruitCRM</h1>
+                <p>Enterprise Recruitment Management System</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search teams or managers...">
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar">AD</div>
+                <div class="user-name">Admin</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div class="page-title">
+                <h2>Team Overview Dashboard</h2>
+                <p>Select a team to view detailed recruitment metrics and manage requirements</p>
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="filterTeams('all')">All Teams</button>
+                <button class="filter-btn" onclick="filterTeams('active')">Active</button>
+                <button class="filter-btn" onclick="filterTeams('busy')">High Load</button>
+            </div>
+        </div>
+
+        <div class="summary-bar">
+            <div class="summary-item">
+                <div class="summary-value" id="total-profiles">0</div>
+                <div class="summary-label">Total Profiles</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-value" id="total-requirements">0</div>
+                <div class="summary-label">Total Requirements</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-value" id="total-active">0</div>
+                <div class="summary-label">Active Requirements</div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-value" id="total-closed">0</div>
+                <div class="summary-label">Closed Requirements</div>
+            </div>
+        </div>
+
+        <div class="teams-grid">
+            <!-- Team 1 -->
+            <div class="team-card team-1" onclick="openTeamModal('team1')">
+                <div class="team-header">
+                    <div class="team-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Enterprise Solutions</h3>
+                        <div class="team-manager">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Sarah Johnson - Team Lead</span>
+                        </div>
+                    </div>
+                    <div class="team-status status-active">
+                        <i class="fas fa-circle" style="font-size: 8px; margin-right: 4px;"></i>
+                        Active
+                    </div>
+                </div>
+                <div class="metrics-section">
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="metric-value" data-value="847">0</div>
+                            <div class="metric-label">Profiles Managed</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="metric-value" data-value="42">0</div>
+                            <div class="metric-label">Total Requirements</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="metric-value" data-value="18">0</div>
+                            <div class="metric-label">Active Requirements</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-door-closed"></i>
+                            </div>
+                            <div class="metric-value" data-value="24">0</div>
+                            <div class="metric-label">Closed Requirements</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%;" data-width="72%"></div>
+                    </div>
+                    <div class="performance-indicator performance-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12.5% increase this month</span>
+                    </div>
+                </div>
+                <div class="team-footer">
+                    <div class="team-members">
+                        <span>Team Members:</span>
+                        <div class="member-avatars">
+                            <div class="member-avatar" style="background: #63b3ed;">SJ</div>
+                            <div class="member-avatar" style="background: #48bb78;">MK</div>
+                            <div class="member-avatar" style="background: #ed8936;">RP</div>
+                            <div class="member-avatar" style="background: #9f7aea;">LT</div>
+                        </div>
+                    </div>
+                    <button class="view-btn">
+                        <i class="fas fa-arrow-right"></i>
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Team 2 -->
+            <div class="team-card team-2" onclick="openTeamModal('team2')">
+                <div class="team-header">
+                    <div class="team-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Technology Division</h3>
+                        <div class="team-manager">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Michael Chen - Team Lead</span>
+                        </div>
+                    </div>
+                    <div class="team-status status-busy">
+                        <i class="fas fa-circle" style="font-size: 8px; margin-right: 4px;"></i>
+                        High Load
+                    </div>
+                </div>
+                <div class="metrics-section">
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="metric-value" data-value="1243">0</div>
+                            <div class="metric-label">Profiles Managed</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="metric-value" data-value="58">0</div>
+                            <div class="metric-label">Total Requirements</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="metric-value" data-value="32">0</div>
+                            <div class="metric-label">Active Requirements</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-door-closed"></i>
+                            </div>
+                            <div class="metric-value" data-value="26">0</div>
+                            <div class="metric-label">Closed Requirements</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%;" data-width="85%"></div>
+                    </div>
+                    <div class="performance-indicator performance-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>18.3% increase this month</span>
+                    </div>
+                </div>
+                <div class="team-footer">
+                    <div class="team-members">
+                        <span>Team Members:</span>
+                        <div class="member-avatars">
+                            <div class="member-avatar" style="background: #48bb78;">MC</div>
+                            <div class="member-avatar" style="background: #63b3ed;">AK</div>
+                            <div class="member-avatar" style="background: #ed8936;">JD</div>
+                            <div class="member-avatar" style="background: #9f7aea;">NW</div>
+                            <div class="member-avatar" style="background: #f56565;">BH</div>
+                        </div>
+                    </div>
+                    <button class="view-btn">
+                        <i class="fas fa-arrow-right"></i>
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Team 3 -->
+            <div class="team-card team-3" onclick="openTeamModal('team3')">
+                <div class="team-header">
+                    <div class="team-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Finance & Banking</h3>
+                        <div class="team-manager">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Emily Rodriguez - Team Lead</span>
+                        </div>
+                    </div>
+                    <div class="team-status status-active">
+                        <i class="fas fa-circle" style="font-size: 8px; margin-right: 4px;"></i>
+                        Active
+                    </div>
+                </div>
+                <div class="metrics-section">
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="metric-value" data-value="654">0</div>
+                            <div class="metric-label">Profiles Managed</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="metric-value" data-value="31">0</div>
+                            <div class="metric-label">Total Requirements</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="metric-value" data-value="14">0</div>
+                            <div class="metric-label">Active Requirements</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-door-closed"></i>
+                            </div>
+                            <div class="metric-value" data-value="17">0</div>
+                            <div class="metric-label">Closed Requirements</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%;" data-width="65%"></div>
+                    </div>
+                    <div class="performance-indicator performance-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>8.7% increase this month</span>
+                    </div>
+                </div>
+                <div class="team-footer">
+                    <div class="team-members">
+                        <span>Team Members:</span>
+                        <div class="member-avatars">
+                            <div class="member-avatar" style="background: #ed8936;">ER</div>
+                            <div class="member-avatar" style="background: #63b3ed;">TS</div>
+                            <div class="member-avatar" style="background: #48bb78;">KL</div>
+                        </div>
+                    </div>
+                    <button class="view-btn">
+                        <i class="fas fa-arrow-right"></i>
+                        View Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Team 4 -->
+            <div class="team-card team-4" onclick="openTeamModal('team4')">
+                <div class="team-header">
+                    <div class="team-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Healthcare Sector</h3>
+                        <div class="team-manager">
+                            <i class="fas fa-user-tie"></i>
+                            <span>David Park - Team Lead</span>
+                        </div>
+                    </div>
+                    <div class="team-status status-active">
+                        <i class="fas fa-circle" style="font-size: 8px; margin-right: 4px;"></i>
+                        Active
+                    </div>
+                </div>
+                <div class="metrics-section">
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="metric-value" data-value="523">0</div>
+                            <div class="metric-label">Profiles Managed</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="metric-value" data-value="27">0</div>
+                            <div class="metric-label">Total Requirements</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="metric-value" data-value="11">0</div>
+                            <div class="metric-label">Active Requirements</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-icon">
+                                <i class="fas fa-door-closed"></i>
+                            </div>
+                            <div class="metric-value" data-value="16">0</div>
+                            <div class="metric-label">Closed Requirements</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%;" data-width="58%"></div>
+                    </div>
+                    <div class="performance-indicator performance-down">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>3.2% decrease this month</span>
+                    </div>
+                </div>
+                <div class="team-footer">
+                    <div class="team-members">
+                        <span>Team Members:</span>
+                        <div class="member-avatars">
+                            <div class="member-avatar" style="background: #9f7aea;">DP</div>
+                            <div class="member-avatar" style="background: #ed8936;">AM</div>
+                            <div class="member-avatar" style="background: #48bb78;">CR</div>
+                        </div>
+                    </div>
+                    <button class="view-btn">
+                        <i class="fas fa-arrow-right"></i>
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Team Detail Modal -->
+    <div class="modal-overlay" id="teamModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTeamName">Team Name</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-metrics">
+                <div class="modal-metric">
+                    <div class="modal-metric-value" id="modalProfiles">0</div>
+                    <div class="modal-metric-label">Profiles Managed</div>
+                </div>
+                <div class="modal-metric">
+                    <div class="modal-metric-value" id="modalTotal">0</div>
+                    <div class="modal-metric-label">Total Requirements</div>
+                </div>
+                <div class="modal-metric">
+                    <div class="modal-metric-value" id="modalActive">0</div>
+                    <div class="modal-metric-label">Active Requirements</div>
+                </div>
+                <div class="modal-metric">
+                    <div class="modal-metric-value" id="modalClosed">0</div>
+                    <div class="modal-metric-label">Closed Requirements</div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal()">Close</button>
+                <button class="modal-btn modal-btn-primary" onclick="navigateToTeam()">
+                    <i class="fas fa-external-link-alt"></i>
+                    Go to Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Team Data
+        const teamData = {
+            team1: {
+                name: 'Enterprise Solutions',
+                manager: 'Sarah Johnson',
+                profiles: 847,
+                total: 42,
+                active: 18,
+                closed: 24
+            },
+            team2: {
+                name: 'Technology Division',
+                manager: 'Michael Chen',
+                profiles: 1243,
+                total: 58,
+                active: 32,
+                closed: 26
+            },
+            team3: {
+                name: 'Finance & Banking',
+                manager: 'Emily Rodriguez',
+                profiles: 654,
+                total: 31,
+                active: 14,
+                closed: 17
+            },
+            team4: {
+                name: 'Healthcare Sector',
+                manager: 'David Park',
+                profiles: 523,
+                total: 27,
+                active: 11,
+                closed: 16
+            }
+        };
+
+        let currentTeam = null;
+
+        // Animate Numbers
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Animate Progress Bars
+        function animateProgressBars() {
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+
+        // Initialize Animations
+        function initAnimations() {
+            // Animate metric values
+            document.querySelectorAll('.metric-value').forEach(el => {
+                const value = parseInt(el.getAttribute('data-value'));
+                animateValue(el, 0, value, 1500);
+            });
+
+            // Animate progress bars
+            animateProgressBars();
+
+            // Calculate and animate summary totals
+            setTimeout(() => {
+                const totalProfiles = 847 + 1243 + 654 + 523;
+                const totalRequirements = 42 + 58 + 31 + 27;
+                const totalActive = 18 + 32 + 14 + 11;
+                const totalClosed = 24 + 26 + 17 + 16;
+
+                animateValue(document.getElementById('total-profiles'), 0, totalProfiles, 1500);
+                animateValue(document.getElementById('total-requirements'), 0, totalRequirements, 1500);
+                animateValue(document.getElementById('total-active'), 0, totalActive, 1500);
+                animateValue(document.getElementById('total-closed'), 0, totalClosed, 1500);
+            }, 500);
+        }
+
+        // Open Team Modal
+        function openTeamModal(teamId) {
+            currentTeam = teamData[teamId];
+            document.getElementById('modalTeamName').textContent = currentTeam.name;
+            document.getElementById('modalProfiles').textContent = currentTeam.profiles.toLocaleString();
+            document.getElementById('modalTotal').textContent = currentTeam.total.toLocaleString();
+            document.getElementById('modalActive').textContent = currentTeam.active.toLocaleString();
+            document.getElementById('modalClosed').textContent = currentTeam.closed.toLocaleString();
+            document.getElementById('teamModal').classList.add('active');
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('teamModal').classList.remove('active');
+            currentTeam = null;
+        }
+
+        // Navigate to Team Dashboard
+        function navigateToTeam() {
+            if (currentTeam) {
+                alert(`Navigating to ${currentTeam.name} Dashboard...\n\nManager: ${currentTeam.manager}\n\nThis would load the detailed team dashboard with all recruitment data.`);
+                closeModal();
+            }
+        }
+
+        // Filter Teams
+        function filterTeams(filter) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.team-card');
+            cards.forEach(card => {
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else if (filter === 'active') {
+                    if (card.querySelector('.status-active')) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                } else if (filter === 'busy') {
+                    if (card.querySelector('.status-busy')) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Close modal on overlay click
+        document.getElementById('teamModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initAnimations);
+    </script>
+</body>
+</html>
+

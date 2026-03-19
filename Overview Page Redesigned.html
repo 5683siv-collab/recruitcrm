@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment CRM - Manager Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.0/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #1a365d 0%, #2c5282 100%);
+            min-height: 100vh;
+            padding: 24px 0;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            padding: 0 24px 32px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 24px;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: #63b3ed;
+            font-size: 26px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 12px;
+        }
+
+        .nav-item {
+            margin-bottom: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .nav-link.active {
+            background: rgba(99, 179, 237, 0.2);
+            color: #63b3ed;
+            border-left: 3px solid #63b3ed;
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 32px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            background: #fff;
+            padding: 24px 32px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .header-title h1 {
+            color: #1a365d;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .header-title p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .header-date {
+            color: #63b3ed;
+            font-size: 14px;
+            font-weight: 500;
+            background: rgba(99, 179, 237, 0.1);
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #63b3ed 0%, #4299e1 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            color: #1a365d;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-role {
+            color: #718096;
+            font-size: 12px;
+        }
+
+        /* Section Styles */
+        .overview-section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+        }
+
+        .section-icon.requirements {
+            background: linear-gradient(135deg, #63b3ed 0%, #4299e1 100%);
+        }
+
+        .section-icon.profiles {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .section-icon.interviews {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
+
+        .section-title {
+            color: #1a365d;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            color: #718096;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* Requirements Overview */
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .req-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .req-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .req-card.total::before {
+            background: linear-gradient(90deg, #63b3ed, #4299e1);
+        }
+
+        .req-card.active::before {
+            background: linear-gradient(90deg, #48bb78, #38a169);
+        }
+
+        .req-card.hold::before {
+            background: linear-gradient(90deg, #ed8936, #dd6b20);
+        }
+
+        .req-card.closed::before {
+            background: linear-gradient(90deg, #f56565, #e53e3e);
+        }
+
+        .req-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+
+        .req-card.total:hover {
+            border-color: #63b3ed;
+        }
+
+        .req-card.active:hover {
+            border-color: #48bb78;
+        }
+
+        .req-card.hold:hover {
+            border-color: #ed8936;
+        }
+
+        .req-card.closed:hover {
+            border-color: #f56565;
+        }
+
+        .req-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .req-icon.total {
+            background: linear-gradient(135deg, #63b3ed 0%, #4299e1 100%);
+        }
+
+        .req-icon.active {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .req-icon.hold {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
+
+        .req-icon.closed {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+
+        .req-value {
+            font-size: 38px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 6px;
+        }
+
+        .req-label {
+            color: #718096;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .req-progress {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .req-progress-bar {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .req-card.total .req-progress-bar {
+            background: linear-gradient(90deg, #63b3ed, #4299e1);
+        }
+
+        .req-card.active .req-progress-bar {
+            background: linear-gradient(90deg, #48bb78, #38a169);
+        }
+
+        .req-card.hold .req-progress-bar {
+            background: linear-gradient(90deg, #ed8936, #dd6b20);
+        }
+
+        .req-card.closed .req-progress-bar {
+            background: linear-gradient(90deg, #f56565, #e53e3e);
+        }
+
+        .req-percentage {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .req-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .req-trend.up {
+            background: rgba(72, 187, 120, 0.15);
+            color: #38a169;
+        }
+
+        .req-trend.down {
+            background: rgba(245, 101, 101, 0.15);
+            color: #e53e3e;
+        }
+
+        .req-percentage-text {
+            color: #718096;
+            font-size: 12px;
+        }
+
+        /* Profiles Overview */
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .profile-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .profile-card.submitted::before {
+            background: linear-gradient(90deg, #63b3ed, #4299e1);
+        }
+
+        .profile-card.pending::before {
+            background: linear-gradient(90deg, #ed8936, #dd6b20);
+        }
+
+        .profile-card.select::before {
+            background: linear-gradient(90deg, #48bb78, #38a169);
+        }
+
+        .profile-card.reject::before {
+            background: linear-gradient(90deg, #f56565, #e53e3e);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+
+        .profile-card.submitted:hover {
+            border-color: #63b3ed;
+        }
+
+        .profile-card.pending:hover {
+            border-color: #ed8936;
+        }
+
+        .profile-card.select:hover {
+            border-color: #48bb78;
+        }
+
+        .profile-card.reject:hover {
+            border-color: #f56565;
+        }
+
+        .profile-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .profile-icon.submitted {
+            background: linear-gradient(135deg, #63b3ed 0%, #4299e1 100%);
+        }
+
+        .profile-icon.pending {
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+        }
+
+        .profile-icon.select {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .profile-icon.reject {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+
+        .profile-value {
+            font-size: 38px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 6px;
+        }
+
+        .profile-label {
+            color: #718096;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Interviews Overview */
+        .interviews-container {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .interviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .interviews-title {
+            color: #1a365d;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .interviews-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .int-stat {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .int-stat:hover {
+            transform: scale(1.05);
+        }
+
+        .int-stat.total {
+            background: linear-gradient(135deg, #63b3ed 0%, #4299e1 100%);
+            color: #fff;
+        }
+
+        .int-stat.total .int-value,
+        .int-stat.total .int-label {
+            color: #fff;
+        }
+
+        .int-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 4px;
+        }
+
+        .int-label {
+            color: #718096;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .interviews-breakdown {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .breakdown-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 14px;
+            padding: 20px;
+            border-left: 4px solid;
+        }
+
+        .breakdown-card.l1 {
+            border-left-color: #63b3ed;
+        }
+
+        .breakdown-card.l2 {
+            border-left-color: #48bb78;
+        }
+
+        .breakdown-card.client {
+            border-left-color: #ed8936;
+        }
+
+        .breakdown-title {
+            color: #1a365d;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breakdown-title i {
+            font-size: 16px;
+        }
+
+        .breakdown-card.l1 .breakdown-title i {
+            color: #63b3ed;
+        }
+
+        .breakdown-card.l2 .breakdown-title i {
+            color: #48bb78;
+        }
+
+        .breakdown-card.client .breakdown-title i {
+            color: #ed8936;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breakdown-row:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .breakdown-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .breakdown-dot.select {
+            background: #48bb78;
+        }
+
+        .breakdown-dot.reject {
+            background: #f56565;
+        }
+
+        .breakdown-item-label {
+            color: #4a5568;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .breakdown-item-value {
+            color: #1a365d;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .schedule-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .schedule-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .schedule-card:hover {
+            transform: translateX(4px);
+        }
+
+        .schedule-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+        }
+
+        .schedule-icon.scheduled {
+            background: linear-gradient(135deg, #63b3ed 0%, #4299e1 100%);
+        }
+
+        .schedule-icon.noshow {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+
+        .schedule-info h4 {
+            color: #1a365d;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .schedule-info p {
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .schedule-value {
+            margin-left: auto;
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a365d;
+        }
+
+        /* Charts Section */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .chart-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            color: #1a365d;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 280px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 20px;
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            color: #4a5568;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            border-color: #63b3ed;
+            color: #1a365d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .action-btn i {
+            color: #63b3ed;
+            font-size: 18px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .requirements-grid,
+            .profiles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .interviews-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .interviews-breakdown {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+                padding: 24px 8px;
+            }
+
+            .logo h1 span,
+            .nav-link span {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 80px;
+                padding: 20px;
+            }
+
+            .requirements-grid,
+            .profiles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .interviews-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .user-info {
+                text-align: center;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-new {
+            background: rgba(99, 179, 237, 0.15);
+            color: #63b3ed;
+        }
+
+        .badge-hot {
+            background: rgba(245, 101, 101, 0.15);
+            color: #f56565;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>
+                <i class="fas fa-users-cog"></i>
+                <span>RecruitCRM</span>
+            </h1>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Candidates</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Jobs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Interviews</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <div class="header-title">
+                <h1>Manager Dashboard</h1>
+                <p>Complete overview of your recruitment pipeline</p>
+                <div class="header-date">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+            <div class="user-profile">
+                <div class="user-info">
+                    <div class="user-name">Alex Chen</div>
+                    <div class="user-role">Recruitment Manager</div>
+                </div>
+                <div class="user-avatar">AC</div>
+            </div>
+        </header>
+
+        <!-- 1. Requirements Overview -->
+        <section class="overview-section">
+            <div class="section-header">
+                <div class="section-icon requirements">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div>
+                    <h2 class="section-title">Requirements Overview</h2>
+                    <p class="section-subtitle">Track all job requirements across different stages</p>
+                </div>
+            </div>
+
+            <div class="requirements-grid">
+                <div class="req-card total" onclick="showDetails('total-requirements')">
+                    <div class="req-icon total">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <div class="req-value" id="req-total">0</div>
+                    <div class="req-label">Total Requirements</div>
+                    <div class="req-progress">
+                        <div class="req-progress-bar" style="width: 0%" data-width="100%"></div>
+                    </div>
+                    <div class="req-percentage">
+                        <span class="req-percentage-text">100% of pipeline</span>
+                        <span class="req-trend up"><i class="fas fa-arrow-up"></i> 12.5%</span>
+                    </div>
+                </div>
+
+                <div class="req-card active" onclick="showDetails('active-requirements')">
+                    <div class="req-icon active">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="req-value" id="req-active">0</div>
+                    <div class="req-label">Active Requirements</div>
+                    <div class="req-progress">
+                        <div class="req-progress-bar" style="width: 0%" data-width="65%"></div>
+                    </div>
+                    <div class="req-percentage">
+                        <span class="req-percentage-text">65% of total</span>
+                        <span class="req-trend up"><i class="fas fa-arrow-up"></i> 8.3%</span>
+                    </div>
+                </div>
+
+                <div class="req-card hold" onclick="showDetails('hold-requirements')">
+                    <div class="req-icon hold">
+                        <i class="fas fa-pause-circle"></i>
+                    </div>
+                    <div class="req-value" id="req-hold">0</div>
+                    <div class="req-label">Hold Requirements</div>
+                    <div class="req-progress">
+                        <div class="req-progress-bar" style="width: 0%" data-width="15%"></div>
+                    </div>
+                    <div class="req-percentage">
+                        <span class="req-percentage-text">15% of total</span>
+                        <span class="req-trend down"><i class="fas fa-arrow-down"></i> 3.2%</span>
+                    </div>
+                </div>
+
+                <div class="req-card closed" onclick="showDetails('closed-requirements')">
+                    <div class="req-icon closed">
+                        <i class="fas fa-door-closed"></i>
+                    </div>
+                    <div class="req-value" id="req-closed">0</div>
+                    <div class="req-label">Closed Requirements</div>
+                    <div class="req-progress">
+                        <div class="req-progress-bar" style="width: 0%" data-width="45%"></div>
+                    </div>
+                    <div class="req-percentage">
+                        <span class="req-percentage-text">45% closure rate</span>
+                        <span class="req-trend up"><i class="fas fa-arrow-up"></i> 15.7%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Profiles Overview -->
+        <section class="overview-section">
+            <div class="section-header">
+                <div class="section-icon profiles">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <h2 class="section-title">Profiles Overview</h2>
+                    <p class="section-subtitle">Monitor candidate profiles through screening stages</p>
+                </div>
+            </div>
+
+            <div class="profiles-grid">
+                <div class="profile-card submitted" onclick="showDetails('profiles-submitted')">
+                    <div class="profile-icon submitted">
+                        <i class="fas fa-file-upload"></i>
+                    </div>
+                    <div class="profile-value" id="profile-submitted">0</div>
+                    <div class="profile-label">Total Profiles Submitted</div>
+                </div>
+
+                <div class="profile-card pending" onclick="showDetails('profiles-pending')">
+                    <div class="profile-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="profile-value" id="profile-pending">0</div>
+                    <div class="profile-label">Screen Feedback Pending</div>
+                </div>
+
+                <div class="profile-card select" onclick="showDetails('profiles-select')">
+                    <div class="profile-icon select">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="profile-value" id="profile-select">0</div>
+                    <div class="profile-label">Screen Select</div>
+                </div>
+
+                <div class="profile-card reject" onclick="showDetails('profiles-reject')">
+                    <div class="profile-icon reject">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <div class="profile-value" id="profile-reject">0</div>
+                    <div class="profile-label">Screen Reject</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Interviews Overview -->
+        <section class="overview-section">
+            <div class="section-header">
+                <div class="section-icon interviews">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div>
+                    <h2 class="section-title">Interviews Overview</h2>
+                    <p class="section-subtitle">Track interviews across all rounds and stages</p>
+                </div>
+            </div>
+
+            <div class="interviews-container">
+                <div class="interviews-header">
+                    <h3 class="interviews-title">Interview Pipeline Summary</h3>
+                    <span class="badge badge-new"><i class="fas fa-bolt"></i> Live Updates</span>
+                </div>
+
+                <div class="interviews-stats">
+                    <div class="int-stat total">
+                        <div class="int-value" id="int-total">0</div>
+                        <div class="int-label">Total Interviews</div>
+                    </div>
+                    <div class="int-stat">
+                        <div class="int-value" id="int-l1-total">0</div>
+                        <div class="int-label">L1 Round</div>
+                    </div>
+                    <div class="int-stat">
+                        <div class="int-value" id="int-l2-total">0</div>
+                        <div class="int-label">L2 Round</div>
+                    </div>
+                    <div class="int-stat">
+                        <div class="int-value" id="int-client-total">0</div>
+                        <div class="int-label">Client Round</div>
+                    </div>
+                    <div class="int-stat">
+                        <div class="int-value" id="int-offer">0</div>
+                        <div class="int-label">Offers Released</div>
+                    </div>
+                </div>
+
+                <div class="interviews-breakdown">
+                    <div class="breakdown-card l1">
+                        <div class="breakdown-title">
+                            <i class="fas fa-layer-group"></i>
+                            L1 Interview Round
+                        </div>
+                        <div class="breakdown-row">
+                            <div class="breakdown-item">
+                                <span class="breakdown-dot select"></span>
+                                <span class="breakdown-item-label">L1 Select</span>
+                            </div>
+                            <span class="breakdown-item-value" id="int-l1-select">0</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <div class="breakdown-item">
+                                <span class="breakdown-dot reject"></span>
+                                <span class="breakdown-item-label">L1 Reject</span>
+                            </div>
+                            <span class="breakdown-item-value" id="int-l1-reject">0</span>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-card l2">
+                        <div class="breakdown-title">
+                            <i class="fas fa-layer-group"></i>
+                            L2 Interview Round
+                        </div>
+                        <div class="breakdown-row">
+                            <div class="breakdown-item">
+                                <span class="breakdown-dot select"></span>
+                                <span class="breakdown-item-label">L2 Select</span>
+                            </div>
+                            <span class="breakdown-item-value" id="int-l2-select">0</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <div class="breakdown-item">
+                                <span class="breakdown-dot reject"></span>
+                                <span class="breakdown-item-label">L2 Reject</span>
+                            </div>
+                            <span class="breakdown-item-value" id="int-l2-reject">0</span>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-card client">
+                        <div class="breakdown-title">
+                            <i class="fas fa-building"></i>
+                            Client Interview Round
+                        </div>
+                        <div class="breakdown-row">
+                            <div class="breakdown-item">
+                                <span class="breakdown-dot select"></span>
+                                <span class="breakdown-item-label">Client Select</span>
+                            </div>
+                            <span class="breakdown-item-value" id="int-client-select">0</span>
+                        </div>
+                        <div class="breakdown-row">
+                            <div class="breakdown-item">
+                                <span class="breakdown-dot reject"></span>
+                                <span class="breakdown-item-label">Client Reject</span>
+                            </div>
+                            <span class="breakdown-item-value" id="int-client-reject">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-section">
+                    <div class="schedule-card">
+                        <div class="schedule-icon scheduled">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="schedule-info">
+                            <h4>Interviews Scheduled</h4>
+                            <p>Upcoming interviews this week</p>
+                        </div>
+                        <div class="schedule-value" id="int-scheduled">0</div>
+                    </div>
+
+                    <div class="schedule-card">
+                        <div class="schedule-icon noshow">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                        <div class="schedule-info">
+                            <h4>No Show Count</h4>
+                            <p>Candidates who didn't attend</p>
+                        </div>
+                        <div class="schedule-value" id="int-noshow">0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Requirements Status Distribution</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="requirementsChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Interview Conversion Funnel</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="funnelChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="action-btn" onclick="createRequirement()">
+                <i class="fas fa-plus-circle"></i>
+                Create Requirement
+            </button>
+            <button class="action-btn" onclick="addProfile()">
+                <i class="fas fa-user-plus"></i>
+                Add Profile
+            </button>
+            <button class="action-btn" onclick="scheduleInterview()">
+                <i class="fas fa-calendar-plus"></i>
+                Schedule Interview
+            </button>
+            <button class="action-btn" onclick="generateReport()">
+                <i class="fas fa-file-download"></i>
+                Generate Report
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // Set Current Date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Data Values
+        const data = {
+            requirements: {
+                total: 142,
+                active: 63,
+                hold: 21,
+                closed: 58
+            },
+            profiles: {
+                submitted: 2847,
+                pending: 342,
+                select: 156,
+                reject: 89
+            },
+            interviews: {
+                total: 487,
+                l1: { total: 245, select: 156, reject: 89 },
+                l2: { total: 156, select: 98, reject: 58 },
+                client: { total: 98, select: 67, reject: 31 },
+                scheduled: 45,
+                noshow: 23,
+                offer: 52
+            }
+        };
+
+        // Animate Numbers
+        function animateValue(elementId, start, end, duration) {
+            const element = document.getElementById(elementId);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = value.toLocaleString();
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Animate Progress Bars
+        function animateProgressBars() {
+            document.querySelectorAll('.req-progress-bar').forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+        }
+
+        // Initialize Animations
+        function initAnimations() {
+            // Requirements
+            animateValue('req-total', 0, data.requirements.total, 1500);
+            animateValue('req-active', 0, data.requirements.active, 1500);
+            animateValue('req-hold', 0, data.requirements.hold, 1500);
+            animateValue('req-closed', 0, data.requirements.closed, 1500);
+
+            // Profiles
+            animateValue('profile-submitted', 0, data.profiles.submitted, 1500);
+            animateValue('profile-pending', 0, data.profiles.pending, 1500);
+            animateValue('profile-select', 0, data.profiles.select, 1500);
+            animateValue('profile-reject', 0, data.profiles.reject, 1500);
+
+            // Interviews
+            animateValue('int-total', 0, data.interviews.total, 1500);
+            animateValue('int-l1-total', 0, data.interviews.l1.total, 1500);
+            animateValue('int-l2-total', 0, data.interviews.l2.total, 1500);
+            animateValue('int-client-total', 0, data.interviews.client.total, 1500);
+            animateValue('int-l1-select', 0, data.interviews.l1.select, 1500);
+            animateValue('int-l1-reject', 0, data.interviews.l1.reject, 1500);
+            animateValue('int-l2-select', 0, data.interviews.l2.select, 1500);
+            animateValue('int-l2-reject', 0, data.interviews.l2.reject, 1500);
+            animateValue('int-client-select', 0, data.interviews.client.select, 1500);
+            animateValue('int-client-reject', 0, data.interviews.client.reject, 1500);
+            animateValue('int-scheduled', 0, data.interviews.scheduled, 1500);
+            animateValue('int-noshow', 0, data.interviews.noshow, 1500);
+            animateValue('int-offer', 0, data.interviews.offer, 1500);
+
+            // Progress Bars
+            animateProgressBars();
+        }
+
+        // Requirements Chart
+        const reqCtx = document.getElementById('requirementsChart').getContext('2d');
+        const requirementsChart = new Chart(reqCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Active', 'Closed', 'Hold'],
+                datasets: [{
+                     [63, 58, 21],
+                    backgroundColor: [
+                        'rgba(72, 187, 120, 0.8)',
+                        'rgba(99, 179, 237, 0.8)',
+                        'rgba(237, 137, 54, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(72, 187, 120, 1)',
+                        'rgba(99, 179, 237, 1)',
+                        'rgba(237, 137, 54, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            font: { size: 12 }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Funnel Chart
+        const funnelCtx = document.getElementById('funnelChart').getContext('2d');
+        const funnelChart = new Chart(funnelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['L1 Total', 'L1 Select', 'L2 Select', 'Client Select', 'Offers'],
+                datasets: [{
+                    label: 'Candidates',
+                     [245, 156, 98, 67, 52],
+                    backgroundColor: [
+                        'rgba(99, 179, 237, 0.8)',
+                        'rgba(72, 187, 120, 0.8)',
+                        'rgba(56, 161, 105, 0.8)',
+                        'rgba(237, 137, 54, 0.8)',
+                        'rgba(159, 122, 234, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(99, 179, 237, 1)',
+                        'rgba(72, 187, 120, 1)',
+                        'rgba(56, 161, 105, 1)',
+                        'rgba(237, 137, 54, 1)',
+                        'rgba(159, 122, 234, 1)'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(0, 0, 0, 0.05)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Interactive Functions
+        function showDetails(type) {
+            const details = {
+                'total-requirements': { title: 'Total Requirements', count: data.requirements.total },
+                'active-requirements': { title: 'Active Requirements', count: data.requirements.active },
+                'hold-requirements': { title: 'Hold Requirements', count: data.requirements.hold },
+                'closed-requirements': { title: 'Closed Requirements', count: data.requirements.closed },
+                'profiles-submitted': { title: 'Profiles Submitted', count: data.profiles.submitted },
+                'profiles-pending': { title: 'Screen Feedback Pending', count: data.profiles.pending },
+                'profiles-select': { title: 'Screen Select', count: data.profiles.select },
+                'profiles-reject': { title: 'Screen Reject', count: data.profiles.reject }
+            };
+            const info = details[type];
+            if (info) {
+                alert(`${info.title}\n\nCount: ${info.count.toLocaleString()}\n\nClick OK to view detailed report.`);
+            }
+        }
+
+        function createRequirement() {
+            alert('Opening Create Requirement Form...\n\nThis will open a modal to create new job requirements.');
+        }
+
+        function addProfile() {
+            alert('Opening Add Profile Form...\n\nThis will open a modal to add new candidate profiles.');
+        }
+
+        function scheduleInterview() {
+            alert('Opening Schedule Interview Form...\n\nThis will open a modal to schedule new interviews.');
+        }
+
+        function generateReport() {
+            alert('Generating Report...\n\nYour comprehensive recruitment report is being prepared. It will be available for download shortly.');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initAnimations);
+    </script>
+</body>
+</html>
+
